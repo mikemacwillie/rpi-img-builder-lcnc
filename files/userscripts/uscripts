@@ -39,36 +39,36 @@ URIs: http://download.opensuse.org/repositories/science:/EtherLab/Debian_12/
 EOT
 
 echo 'Updating apt repository list'
-echo deb [arch=amd64,arm64 signed-by=/usr/share/keyrings/linuxcnc.gpg] https://www.linuxcnc.org/ bookworm base 2.9-uspace | tee /etc/apt/sources.list.d/linuxcnc.list > /dev/null
-echo deb-src [arch=amd64,arm64 signed-by=/usr/share/keyrings/linuxcnc.gpg] https://www.linuxcnc.org/ bookworm base 2.9-uspace | tee -a /etc/apt/sources.list.d/linuxcnc.list > /dev/null
+echo deb [arch=amd64,arm64 trusted=yes] https://www.linuxcnc.org/ trixie base 2.9-uspace | tee /etc/apt/sources.list.d/linuxcnc.list > /dev/null
+echo deb-src [arch=amd64,arm64 trusted=yes] https://www.linuxcnc.org/ trixie base 2.9-uspace | tee -a /etc/apt/sources.list.d/linuxcnc.list > /dev/null
 
 tee -a /etc/apt/preferences.d/99linuxcnc-uspace.pref > /dev/null <<EOT
 package: linuxcnc-uspace
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace 
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace 
 Pin-Priority: 500
 
 package: linuxcnc-uspace-dev
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace 
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace 
 Pin-Priority: 500
 
 package: linuxcnc-uspace-doc-en
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace
 Pin-Priority: 500
 
 package: linuxcnc-uspace-doc-de
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace
 Pin-Priority: 500
 
 package: linuxcnc-uspace-doc-es
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace
 Pin-Priority: 500
 
 package: linuxcnc-uspace-doc-fr
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace 2.9-rt
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace 2.9-rt
 Pin-Priority: 500
 
 package: linuxcnc-uspace-doc-zh-cn
-pin: release o=https://www.linuxcnc.org/ bookworm base 2.9-uspace 2.9-rt
+pin: release o=https://www.linuxcnc.org/ trixie base 2.9-uspace 2.9-rt
 Pin-Priority: 500
 EOT
 
